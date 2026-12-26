@@ -1,0 +1,48 @@
+:root {
+  font-family: 'Onest Variable', 'Segoe UI', sans-serif;
+  color-scheme: dark;
+  color: #f7f7f8;
+  background: #0e0e11;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  --red: #ff394d;
+  --muted: #aaaab5;
+  --card: #1a1a20;
+  --line: #303037;
+  --gap: clamp(14px, 1.48vw, 24px);
+  --cols: 6;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, dl, dd { margin: 0 }
+body { min-width: 0 }
+body:has(dialog[open]) { overflow: hidden }
+#root { display: flex; flex-direction: column; min-height: 100dvh }
+main { flex: 1 }
+img { display: block; max-width: 100% }
+button, input, select, textarea { font: inherit; color: inherit; min-width: 0 }
+button, a, input[type=checkbox], summary, select { cursor: pointer; -webkit-tap-highlight-color: transparent }
+button { padding: 0; border: 0; background: none }
+button:disabled { cursor: default }
+a { color: inherit; text-decoration: none }
+:focus-visible { outline: 3px solid #ff8394; outline-offset: 3px }
+::selection { color: #fff; background: #b31f34 }
+svg { display: block; flex-shrink: 0; stroke-width: 1.85 }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.035em; overflow-wrap: anywhere }
+h1 { font-size: clamp(2rem, 3.2vw, 3.1rem) }
+h2 { font-size: clamp(1.45rem, 2.1vw, 2rem); font-weight: 680 }
+h3 { font-size: 1.1rem; letter-spacing: -.02em; font-weight: 620 }
+p { line-height: 1.55; overflow-wrap: anywhere }
+small, .muted, .caption p { font-size: .9rem; color: var(--muted) }
+input:not([type=checkbox]), select, textarea {
+  border: 1px solid var(--line); background: #202026; border-radius: 12px;
+  padding: 0 15px; height: 48px; width: 100%; font-size: .97rem;
+}
+textarea { height: auto; padding-block: 12px; resize: vertical }
+input::placeholder, textarea::placeholder { color: #9898a5 }
+select {
+  appearance: none; padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m5 8 5 5 5-5' stroke='%23cdccd6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 11px center; background-repeat: no-repeat; background-size: 18px;
+}
+::backdrop { background: #000a; backdrop-filter: blur(5px) }
+input[type=checkbox] { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--red) }
