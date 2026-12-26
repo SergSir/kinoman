@@ -1,0 +1,16 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { selectMovies, getGenres, toggleId, validateCollection, saveCollection, removeCollection, validateProfile } from '../src/lib/model.js';
+const movies = [{id:1,title:'Зелёная миля',genre:'Драма',year:1999,rating:8.6},{id:2,title:'Начало',genre:'Фантастика, триллер',year:2010,rating:8.8},{id:3,title:'Дюна',genre:'Фантастика',year:2021,rating:8.1}];
+const form = {name:' Кино ',description:' Вечер ',movieIds:[1,2]};
+test('Поиск игнорирует регистр, пробелы и разницу е/ё',()=>assert.deepEqual(selectMovies(movies,{search:'  ЗЕЛЕНАЯ '} ).map(m=>m.id),[1]));
+test('Пустой результат поиска',()=>assert.deepEqual(selectMovies(movies,{search:'нет такого'}),[]));
+test('Жанр из нескольких жанров и сортировка',()=>assert.deepEqual(selectMovies(movies,{genre:'фантастика',sort:'year'}).map(m=>m.id),[3,2]));
+test('Сортировка рейтинга не меняет исходный массив',()=>{assert.deepEqual(selectMovies(movies,{sort:'rating'}).map(m=>m.id),[2,1,3]);assert.deepEqual(movies.map(m=>m.id),[1,2,3]);});
+test('Уникальные жанры',()=>assert.deepEqual(getGenres(movies),['драма','триллер','фантастика']));
+test('Избранное: добавление и удаление',()=>{const ids=toggleId([],2);assert.deepEqual(ids,[2]);assert.deepEqual(toggleId(ids,2),[]);});
+test('Валидация: пустое имя, пробелы и отсутствие фильмов',()=>{assert.ok(validateCollection({...form,name:' '},[]));assert.ok(validateCollection({...form,movieIds:[]},[]));assert.equal(validateCollection(form,[]),'');});
+test('CRUD: создание, чтение, изменение, удаление',()=>{const created=saveCollection([],form,'a');assert.deepEqual(created,[{id:'a',name:'Кино',description:'Вечер',movieIds:[1,2]}]);const edited=saveCollection(created,{...form,name:'Другое',movieIds:[3]},'a');assert.equal(edited.length,1);assert.equal(edited[0].name,'Другое');assert.deepEqual(edited[0].movieIds,[3]);assert.deepEqual(removeCollection(edited,'a'),[]);assert.equal(created[0].name,'Кино');});
+test('Валидация дубликата и редактирования своей подборки',()=>{const existing=saveCollection([],form,'a');assert.ok(validateCollection({...form,name:'кино'},existing));assert.equal(validateCollection(form,existing,'a'),'');});
+test('Валидация длинных полей',()=>{assert.ok(validateCollection({...form,name:'а'.repeat(61)},[]));assert.ok(validateCollection({...form,description:'а'.repeat(241)},[]));});
+test('Профиль: обязательное имя и формат почты',()=>{assert.ok(validateProfile({name:' ',email:''}));assert.ok(validateProfile({name:'Серж',email:'wrong'}));assert.equal(validateProfile({name:'Серж',email:'user@example.com'}),'');assert.equal(validateProfile({name:'Серж',email:''}),'');});
